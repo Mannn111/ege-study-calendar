@@ -253,8 +253,20 @@ main.wrap{padding-top:17px!important}
 .agenda{background:var(--paper);border-radius:22px;padding:clamp(12px,2.1vw,27px);box-shadow:var(--shadow)}
 .month-top h2{font-family:Georgia,"Times New Roman",serif;font-weight:500;line-height:1.05;font-size:clamp(28px,4.2vw,55px);letter-spacing:-.045em}
 .month-top .kicker{display:none}.calendar-controls{padding-top:7px}
-.week-days{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-@media(min-width:1180px){.week-days{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.week-track{min-width:0;max-width:100%;overflow-x:auto;scrollbar-color:var(--line) transparent;border-radius:10px}
+.week-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:7px;min-width:1071px}
+.week-days>.outside-month{opacity:1;color:var(--soft);background:transparent;border-style:dashed;font-size:12px;padding:8px;align-self:stretch}
+.week-days>.month-day{padding:7px;border-radius:12px}
+.week-track .month-day .event{padding:6px;gap:3px 4px}
+.week-track .month-day .event-body strong{font-size:14px;line-height:1.28;overflow-wrap:anywhere}
+.week-track .month-day .event-actions .button,.week-track .month-day .drag-handle{min-height:28px;min-width:26px}
+.week-track:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
+.today-lessons{list-style:none;padding:0;margin:3px 0 0;display:grid;gap:4px}
+.today-lesson{display:grid;grid-template-columns:42px minmax(0,1fr);align-items:baseline;gap:5px;line-height:1.26}
+.today-lesson>strong{font-size:14px;font-weight:720;overflow-wrap:anywhere}
+.today-lesson-time{font-size:12px;font-weight:740;font-variant-numeric:tabular-nums;color:var(--subject-ink,var(--soft))}
+.next-arrow svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:640px){.today-lesson>strong{font-size:13px}}
 .month-week+.month-week{margin-top:22px}
 .month-week h3{margin:0 0 9px;border-bottom:1px solid var(--line);padding-bottom:7px;color:var(--soft);font-size:12px;font-weight:700;letter-spacing:.07em;text-transform:uppercase}
 .month-week h3 span{color:var(--ink);font-size:14px;letter-spacing:.01em;text-transform:none}
@@ -300,10 +312,10 @@ main.wrap{padding-top:17px!important}
 <main class="wrap">
  <header class="hero compact-hero planner-hero">
   <div class="hero-main"><p class="kicker editorial-kicker"><span>Учебный календарь</span><span class="kicker-dot" aria-hidden="true"></span><span id="heroDate"></span></p><h1>Расписание <em>ЕГЭ.</em></h1></div>
-  <aside class="next-tile" id="nextTile" aria-label="Ближайшее событие">
+  <aside class="next-tile" id="nextTile" aria-label="Сегодня в расписании">
    <svg class="next-orbits" viewBox="0 0 170 140" aria-hidden="true"><ellipse cx="92" cy="71" rx="70" ry="28" transform="rotate(-27 92 71)"/><ellipse cx="92" cy="71" rx="70" ry="28" transform="rotate(26 92 71)"/><ellipse cx="92" cy="71" rx="60" ry="21" transform="rotate(-60 92 71)"/><path d="M92 59v24M80 71h24"/><circle cx="41" cy="54" r="3" fill="currentColor"/><circle cx="137" cy="93" r="2" fill="currentColor"/></svg>
-   <div class="next-copy"><p id="nextKicker" class="kicker">Ближайшее занятие</p><strong id="nextTitle"></strong><p id="nextMeta" class="micro"></p></div>
-   <button id="nextJump" class="button icon next-arrow" type="button" aria-label="Открыть дату ближайшего события" title="Открыть дату">↗</button>
+   <div class="next-copy"><p id="nextKicker" class="kicker">Занятия сегодня</p><ul id="todayLessons" class="today-lessons"></ul><p id="nextMeta" class="micro"></p></div>
+   <button id="nextJump" class="button icon next-arrow" type="button" aria-label="Перейти к сегодняшнему дню" title="Перейти к сегодняшнему дню"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 15 15 5M6 5h9v9"/></svg></button>
   </aside>
  </header>
  <div id="storageWarning" class="warning" role="status" hidden></div>
@@ -486,18 +498,18 @@ const desktopMedia = window.matchMedia?.('(min-width:900px)');
 const state={date:current(),section:'schedule',english:readEnglish(),query:'',editing:null,dialogOrigin:null,
  layout:desktopMedia?.matches?'grid':'list',layoutChosen:false};
 const gridVisible=()=>state.layout==='grid'&&(!desktopMedia||desktopMedia.matches);
-const moscowClock=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Moscow',hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
-function upcoming(at=new Date()){
- const today=current(at), clock=moscowClock.format(at);
- return scope(false).find(e=>!done.has(e.id)&&(e.date>today||e.date===today&&(!e.time||e.time>=clock)));
+function forToday(at=new Date()){
+ const today=current(at);
+ return scope(false).filter(e=>e.date===today);
 }
-function renderUpcoming(){
- const e=upcoming(), personal=state.section==='plans';
- byId('nextKicker').textContent=personal?'Ближайший план':'Ближайшее занятие';
- byId('nextTitle').textContent=e?.title||(personal?'Нет предстоящих планов':'Нет предстоящих занятий');
- byId('nextMeta').textContent=e?[e.date===current()?'Сегодня':fmt(fromKey(e.date),{day:'numeric',month:'long'}),e.time,subjects[e.subject]].filter(Boolean).join(' · '):'';
- byId('nextJump').hidden=!e;
- byId('nextTile').className='next-tile'+(e?' sub-'+e.subject:'');
+function renderToday(){
+ const list=forToday(), personal=state.section==='plans', today=current();
+ byId('nextKicker').textContent=personal?'Планы на сегодня':'Занятия сегодня';
+ byId('todayLessons').innerHTML=list.map(e=>`<li class="today-lesson sub-${e.subject}"><span class="today-lesson-time">${e.time?esc(e.time):'—'}</span><strong>${esc(e.title)}</strong></li>`).join('');
+ const matchesBeforeFilter=allItems().some(e=>e.date===today&&Boolean(e.manual)===personal&&(personal||state.english||e.subject!=='eng'));
+ byId('nextMeta').textContent=list.length?'Время по Москве':personal?'Сегодня нет планов'+(matchesBeforeFilter?' по выбранным фильтрам':''):matchesBeforeFilter?'Сегодня нет занятий по выбранным предметам':'Сегодня занятий нет';
+ byId('nextJump').hidden=!list.length;
+ byId('nextTile').className='next-tile'+(list.length===1?' sub-'+list[0].subject:'');
 }
 function warning(text) { const el=byId('storageWarning');el.textContent=text;el.hidden=!text; }
 if(loadingWarning)warning(loadingWarning);
@@ -602,13 +614,13 @@ function monthGrid(rows) {
   const weekStart=plus(date0,w*7);
   const days=Array.from({length:7},(_,i)=>{
    const day=plus(weekStart,i), iso=key(day), inMonth=d.getUTCMonth()===day.getUTCMonth(), events=byDay.get(iso)||[];
-   if(!inMonth)return '';
+   if(!inMonth)return `<div class="month-day other outside-month" aria-hidden="true"><span>${day.getUTCDate()} ${weekdays[i]}</span></div>`;
    const todayLabel=iso===today?'<span class="grid-today">Сегодня</span>':'';
    return `<section class="month-day ${iso===today?'now':''}" id="scheduleDate_${iso}" data-drop-date="${iso}" aria-label="${esc(dayLabel(day))}">
     <div class="month-day-head"><time datetime="${iso}"><strong>${day.getUTCDate()}</strong><span>${weekdays[i]}</span></time>${todayLabel}</div>
     ${events.length?`<ul class="timeline">${events.map(eventHtml).join('')}</ul>`:''}</section>`;
   }).join('');
-  return `<section class="month-week"><h3>Неделя <span>${esc(weekLabel(weekStart))}</span></h3><div class="week-days">${days}</div></section>`;
+  return `<section class="month-week"><h3>Неделя <span>${esc(weekLabel(weekStart))}</span></h3><div class="week-track" tabindex="0" role="region" aria-label="Дни недели: ${esc(weekLabel(weekStart))}"><div class="week-days">${days}</div></div></section>`;
  }).join('');
  return '<div class="month-grid" aria-label="Сетка на месяц">'+weeks+'</div>';
 }
@@ -654,7 +666,7 @@ function render() {
 
  monthOptions();
  byId('heroDate').textContent=fmt(fromKey(current()),{day:'numeric',month:'long'});
- renderUpcoming();
+ renderToday();
  byId('jumpDate').value=state.date;
  const filtered=scope();
  mini(filtered);agenda(filtered);progress(scope(false));
@@ -683,7 +695,7 @@ byId('showEnglish').addEventListener('change',e=>{
  render();
 });
 for(const id of ['topAdd','agendaAdd'])byId(id).onclick=()=>editor();
-byId('nextJump').onclick=()=>{const e=upcoming();if(!e)return;state.query='';byId('query').value='';setDate(e.date);render();scrollToDate(e.date);};
+byId('nextJump').onclick=()=>{if(!forToday().length)return;const today=current();state.query='';byId('query').value='';setDate(today);render();scrollToDate(today);};
 byId('todayButton').onclick=()=>{state.query='';byId('query').value='';setDate(current());render();scrollToDate(state.date);};
 byId('monthSelect').addEventListener('change',e=>{if(setDate(e.target.value))render();});
 desktopMedia?.addEventListener?.('change',()=>{
