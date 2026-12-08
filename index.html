@@ -138,7 +138,72 @@ dialog{background:var(--paper);color:var(--ink);border:1px solid var(--line);bor
  .month-day .event-actions .edit-label{display:none}
  .month-day .event-note{font-size:10px}
  @media(max-width:899px){#layoutSwitch{display:none}}
- </style>
+ /* Spacious weekly canvases with a clear subject palette. */
+:root{--bg:#f4f3f8;--paper:#fff;--line:#e1ddec;--track:#eeebf7}
+.wrap{max-width:1760px;padding-inline:clamp(14px,3vw,54px)}
+.planner-hero{position:relative;overflow:hidden;padding:clamp(13px,3.8vw,42px);border-radius:24px;
+ color:#f6f2ff;background:radial-gradient(ellipse at 87% -24%,#8258c9 0%,transparent 55%),linear-gradient(125deg,#2c1e49,#3d2967 78%);
+ min-height:130px;align-items:center;margin-bottom:12px}
+.planner-hero::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.22;background-image:linear-gradient(90deg,transparent 95%,#eee5ff 96%),linear-gradient(0deg,transparent 95%,#eee5ff 96%);background-size:45px 45px;mask-image:linear-gradient(90deg,transparent,#000)}
+.hero-main,.hero-date{position:relative}.planner-hero h1{font-size:clamp(30px,5.2vw,72px);line-height:.98;letter-spacing:-.07em}
+.planner-hero .kicker{color:#e4d7ff}.planner-hero .hero-note{color:#ddd3f3;font-size:clamp(12px,1.8vw,15px);max-width:64ch}
+.hero-date{display:grid;align-content:center;justify-items:flex-start;min-width:132px;padding:10px 14px;border:1px solid #e8deff55;background:#21143b70;color:#f8f2ff;border-radius:12px}
+.hero-date span{font-size:11px;font-weight:650;color:#d9caef}.hero-date strong{font-size:clamp(15px,2.4vw,25px);white-space:nowrap;letter-spacing:-.035em}
+.control{padding:10px clamp(9px,1.3vw,16px)}.filter-line{gap:7px}.filter-line .group-label{font-size:12px}.subject-chip{display:inline-flex;align-items:center;gap:6px;min-height:42px}
+.subject-chip .dot{width:7px;height:7px}.subject-chip[aria-pressed=true]{background:var(--subject-bg);color:var(--subject-ink);border-color:var(--subject-ink)}
+.group-chip{border-style:dashed;font-size:12px}.group-chip[aria-pressed=true]{border-style:solid}
+.calendar-controls{gap:7px}.month-top h2{font-size:clamp(25px,4.7vw,46px)}
+.agenda{padding:clamp(10px,2vw,25px)}.month-grid{display:block}.month-week+.month-week{margin-top:19px}
+.month-week h3{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--soft);margin-bottom:7px;font-weight:660}
+.month-week h3 span{color:var(--ink);font-weight:770}.week-days{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.month-day{padding:8px;background:var(--bg);border-radius:13px;border-color:var(--line);min-height:92px}
+.month-day.other{opacity:.42}.month-day-head{margin-bottom:6px;min-height:24px}.month-day-head time{display:inline-flex;align-items:baseline;gap:5px}
+.month-day-head time strong{font-size:18px;line-height:1}.month-day-head time span{font-size:12px;color:var(--soft)}
+.month-day-head .grid-today{background:var(--tint);padding:2px 6px;border-radius:6px;color:var(--indigo);font-size:10px;font-weight:750}
+.month-day .timeline{gap:6px}.month-day .event{gap:3px;padding:6px 6px 7px;border-radius:8px;border-inline-start-width:4px}
+.event{background:var(--subject-bg);border-color:var(--subject-line);border-inline-start-color:var(--subject-ink)}
+.event.done{background:var(--subject-done);border-inline-start-color:var(--subject-ink)}.event-body strong{color:var(--ink);font-size:16px;line-height:1.32}
+.event-tag{font-size:11px;color:var(--subject-ink);padding:2px 6px;background:var(--subject-pill)}
+.event-origin{color:var(--soft);font-size:11px;margin-top:3px;line-height:1.3}.event-time,.month-day .event-time{font-size:13px;color:var(--subject-ink)}.no-time{font-size:10px;line-height:1.1}
+.month-day .event-body strong{font-size:14px;line-height:1.28;margin-top:3px}.month-day .event-tag{padding-inline:5px;font-size:10px}
+.event-actions .button{background:var(--paper);border-color:var(--subject-line)}
+.event-actions .button:hover{border-color:var(--subject-ink)}.event-actions .button.check[aria-pressed=true]{color:var(--subject-ink);background:var(--subject-pill);border-color:var(--subject-line)}
+.month-day .event-actions{max-width:none;flex-wrap:nowrap}
+.month-day .event-actions .button{min-height:28px;min-width:24px;padding-inline:3px}
+.drag-handle{cursor:grab;touch-action:none;user-select:none;display:inline-grid;place-items:center;min-height:39px;min-width:33px;padding:0;
+ background:var(--subject-pill);color:var(--subject-ink);border:1px solid var(--subject-line);border-radius:7px;font-weight:730;font-size:19px;line-height:1}
+.drag-handle:hover{border-color:var(--subject-ink)}.drag-handle:active{cursor:grabbing}.month-day .drag-handle{min-height:28px;min-width:22px;font-size:16px}
+.sub-rus{--subject-bg:#ffe8ef;--subject-ink:#8b2452;--subject-line:#eaa7c2;--subject-pill:#ffd3e2;--subject-done:#fbecf2}
+.sub-soc{--subject-bg:#fff0d1;--subject-ink:#7b4700;--subject-line:#e4bf79;--subject-pill:#ffe2ae;--subject-done:#faf0dc}
+.sub-hist{--subject-bg:#e9e7ff;--subject-ink:#493484;--subject-line:#b9a5e8;--subject-pill:#ddd5fa;--subject-done:#eeebfb}
+.sub-eng{--subject-bg:#def2ff;--subject-ink:#155b79;--subject-line:#90c7df;--subject-pill:#bde6fa;--subject-done:#e5f1f8}
+.sub-personal{--subject-bg:#efe9f2;--subject-ink:#673c76;--subject-line:#cdb4d8;--subject-pill:#e5d7ee;--subject-done:#f0ebf2}
+[data-theme=dark] .sub-rus{--subject-bg:#452339;--subject-ink:#ffc1da;--subject-line:#8b4e70;--subject-pill:#5d2b46;--subject-done:#352032}
+[data-theme=dark] .sub-soc{--subject-bg:#413019;--subject-ink:#ffd18d;--subject-line:#8c6637;--subject-pill:#574020;--subject-done:#33281c}
+[data-theme=dark] .sub-hist{--subject-bg:#352b56;--subject-ink:#dcd0ff;--subject-line:#7462a0;--subject-pill:#48356d;--subject-done:#2d2546}
+[data-theme=dark] .sub-eng{--subject-bg:#1e3950;--subject-ink:#c2eeff;--subject-line:#49788b;--subject-pill:#234d63;--subject-done:#1b2f3e}
+[data-theme=dark] .sub-personal{--subject-bg:#3c2947;--subject-ink:#ead1ff;--subject-line:#705583;--subject-pill:#4e385a;--subject-done:#2e2338}
+[data-theme=dark] .event{background:var(--subject-bg)}[data-theme=dark] .event.done{background:var(--subject-done)}
+[data-theme=dark] .subject-chip[aria-pressed=true]{background:var(--subject-bg);color:var(--subject-ink);border-color:var(--subject-ink)}
+[data-theme=dark] .event-actions .button{background:var(--paper);border-color:var(--subject-line)}
+@media(min-width:1170px){.week-days{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(min-width:1560px){.week-days{grid-template-columns:repeat(7,minmax(0,1fr))}}
+@media(max-width:899px){.dashboard{grid-template-columns:1fr}.dashboard .mini{grid-row:2}.event-time{padding-top:2px}}
+@media(max-width:460px){
+ .planner-hero{display:flex;gap:8px;align-items:center;min-height:0;border-radius:16px;padding:11px}
+ .hero-date{min-width:0;padding:5px 7px}.planner-hero .hero-note{display:none}.planner-hero .kicker{font-size:9px}
+ .event{grid-template-columns:36px minmax(0,1fr) auto;gap:5px}.event-body strong{font-size:15px}.event-time{font-size:11px}
+ .event-actions{gap:2px}.event-actions .button,.drag-handle{padding-inline:3px;min-width:27px;min-height:38px}.event-actions .check{min-width:29px;font-size:17px}
+ .subject-chip{min-height:40px}.month-picker select{max-width:132px}
+}
+
+.drag-handle.els-is-dragging{cursor:grabbing}.els-drag-source{opacity:.55}
+.els-drag-target{outline:2px solid var(--indigo);outline-offset:-2px;background:var(--tint)}
+.els-drag-live{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.els-drag-dialog{min-width:min(calc(100% - 24px),27rem)}.els-drag-form{display:grid;gap:12px}
+.els-drag-heading,.els-drag-actions{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.els-drag-form label{display:grid;gap:5px}.els-drag-form input{width:100%;min-height:44px;background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:5px 8px}
+</style>
 </head>
 <body>
 <header class="topbar"><div class="wrap top-inner">
@@ -151,20 +216,21 @@ dialog{background:var(--paper);color:var(--ink);border:1px solid var(--line);bor
  </div>
 </div></header>
 <main class="wrap">
- <header class="hero compact-hero">
-  <div><p class="kicker">Учебный календарь</p><h1>Расписание</h1></div>
+ <header class="hero compact-hero planner-hero">
+  <div class="hero-main"><p class="kicker">Учебный календарь / ЕГЭ</p><h1>Расписание</h1><p class="hero-note">Уроки и личные планы. Открывай нужный месяц, выбирай свои предметы.</p></div>
+  <div class="hero-date"><span>Сегодня</span><strong id="heroDate"></strong></div>
  </header>
  <div id="storageWarning" class="warning" role="status" hidden></div>
  <section class="control" aria-label="Фильтры расписания">
   <div class="mode-row"><div class="switch" id="contentModes" role="group" aria-label="Раздел"></div><details id="subjectOptions"><summary>Настройки</summary><label><input id="showEnglish" type="checkbox"> Показывать английский</label></details></div>
-  <div class="control-row"><span class="group-label">Предметы</span><div class="control-row" id="subjectFilters"></div>
+  <div class="control-row filter-line"><span class="group-label">Предметы</span><div class="control-row" id="subjectFilters" role="group" aria-label="Можно выбрать несколько предметов"></div>
    <div class="search"><label class="sr" for="query">Поиск занятий и планов</label><input id="query" type="search" placeholder="Найти занятие" autocomplete="off"></div>
   </div>
  </section>
  <div class="dashboard">
   <section class="panel agenda" id="mainSchedule" aria-labelledby="agendaTitle">
    <header class="month-top">
-    <div><p class="kicker" id="agendaKicker">Расписание занятий</p><h2 id="agendaTitle"></h2><p class="micro" id="agendaSummary"></p></div>
+    <div><p class="kicker" id="agendaKicker">Расписание занятий</p><h2 id="agendaTitle"></h2><p class="micro" id="agendaSummary"></p><p class="micro" id="dragHint">Возьми урок за квадрат, чтобы перенести. Нажми на квадрат, чтобы выбрать дату.</p></div>
     <div class="actions">
      <div id="layoutSwitch" class="switch" aria-label="Вид расписания"><button type="button" data-layout="grid">Сетка</button><button type="button" data-layout="list">Список</button></div>
      <button id="agendaAdd" class="button primary" type="button" hidden>＋ Новый план</button>
@@ -201,6 +267,51 @@ dialog{background:var(--paper);color:var(--ink);border:1px solid var(--line);bor
  </form>
 </dialog>
 <script src="schedule-data.js"></script>
+<script id="calendarPlacementEngine">
+function initELScheduleDrag({root=document,storage,storageKey='ege-schedule-personal-placement-v1',getLessons,onChange=()=>{},onStorageError=()=>{}}={}){
+const doc=root.ownerDocument||root,host=doc.body;
+const nodes=()=>Array.from(getLessons?.()||[]), events=()=>new Map(nodes().map(item=>[String(item.id),item]));
+const valid=s=>{if(typeof s!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(s))return false;const [y,m,d]=s.split('-').map(Number);return y>0&&m>=1&&m<=12&&d>=1&&d<=[31,((y%4===0&&y%100!==0)||y%400===0)?29:28,31,30,31,30,31,31,30,31,30,31][m-1];};
+if(storage===undefined){try{storage=doc.defaultView.localStorage;}catch{storage=null;}}
+let saved=new Map(), unsafe=false;
+try {const raw=storage?.getItem(storageKey);if(raw){const arr=JSON.parse(raw);if(!Array.isArray(arr))throw Error('placements');saved=new Map(arr.filter(row=>Array.isArray(row)&&typeof row[0]==='string'&&valid(row[1])));}}catch{unsafe=true;}
+const announce=doc.createElement('span');announce.className='els-drag-live';announce.setAttribute('role','status');announce.setAttribute('aria-live','polite');host.append(announce);
+const itemDate=item=>saved.get(String(item.id))||item.date, pretty=date=>date.split('-').reverse().join('.');
+function persist(){if(!storage||unsafe){onStorageError();return false;}try{storage.setItem(storageKey,JSON.stringify([...saved]));return true;}catch{onStorageError();return false;}}
+function notify(change,message){const persisted=persist();onChange({...change,persisted});announce.textContent=message+(persisted?'':' Изменение действует до закрытия страницы.');}
+function move(id,date,source='api'){id=String(id);const item=events().get(id);if(!item||!valid(date)||itemDate(item)===date)return false;if(date===item.date)saved.delete(id);else saved.set(id,date);notify({id,date,source},'Урок перемещён на '+pretty(date)+'.');return true;}
+function reset(id,source='api'){id=String(id);const item=events().get(id);if(!item||!saved.delete(id))return false;notify({id,date:item.date,source,reset:true},'Восстановлена исходная дата: '+pretty(item.date)+'.');return true;}
+function resetAll(source='api'){const ids=nodes().map(item=>String(item.id)).filter(id=>saved.has(id));if(!ids.length)return false;for(const id of ids)saved.delete(id);notify({id:null,date:null,source,reset:true},'Для уроков восстановлены исходные даты.');return true;}
+function arrange(items){return items.map(e=>{const date=itemDate(e);return date===e.date?e:{...e,date,originalDate:e.date,isMoved:true};}).sort((a,b)=>a.date.localeCompare(b.date)||(a.time||'99:99').localeCompare(b.time||'99:99')||a.title.localeCompare(b.title,'ru'));}
+const ui=doc.createElement('dialog');ui.className='els-drag-dialog';ui.setAttribute('aria-label','Переместить урок');
+ui.innerHTML='<form class="els-drag-form"><div class="els-drag-heading"><strong data-els-name></strong><button type="button" class="button" data-els-close aria-label="Закрыть">×</button></div><p data-els-original></p><p class="micro">Дата меняется только в твоём календаре. Время и отметка выполнения сохраняются.</p><label>Новая дата<input data-els-date type="date" min="0001-01-01" max="9999-12-31" required></label><div class="els-drag-actions"><button type="submit" class="button primary">Переместить</button><button type="button" class="button" data-els-reset>Вернуть исходную дату</button><button type="button" class="button" data-els-reset-all>Сбросить все переносы</button></div></form>';
+host.append(ui);
+const at=s=>ui.querySelector(s), form=at('form'), dateInput=at('[data-els-date]');let dialogId=null, returnFocus=null;
+function focusHandle(id,opts={preventScroll:true}){const btn=[...root.querySelectorAll('button[data-drag-handle]')].find(x=>x.dataset.dragHandle===String(id)&&x.getClientRects().length);btn?.focus(opts);}
+function open(id,button){const item=events().get(String(id));if(!item)return;dialogId=String(id);returnFocus=button;at('[data-els-name]').textContent=item.title;at('[data-els-original]').textContent='Исходная дата: '+pretty(item.date);at('[data-els-reset]').hidden=!saved.has(dialogId);at('[data-els-reset-all]').hidden=!nodes().some(e=>saved.has(String(e.id)));dateInput.value=itemDate(item);dateInput.setCustomValidity('');if(!ui.open)ui.showModal();dateInput.focus();}
+function close(){ui.close();}
+ui.addEventListener('close',()=>{if(returnFocus?.isConnected)returnFocus.focus({preventScroll:true});returnFocus=null;dialogId=null;});
+at('[data-els-close]').addEventListener('click',close);
+dateInput.addEventListener('input',()=>dateInput.setCustomValidity(''));
+form.addEventListener('submit',ev=>{ev.preventDefault();const id=dialogId,date=dateInput.value;if(!valid(date)){dateInput.setCustomValidity('Выберите действительную дату.');dateInput.reportValidity();return;}close();if(move(id,date,'dialog'))focusHandle(id,{preventScroll:false});});
+at('[data-els-reset]').addEventListener('click',()=>{const id=dialogId;close();if(reset(id,'dialog'))focusHandle(id,{preventScroll:false});});
+at('[data-els-reset-all]').addEventListener('click',()=>{if(!doc.defaultView.confirm('Вернуть все уроки к исходным датам? Отметки выполнения сохранятся.'))return;const id=dialogId;close();if(resetAll('dialog'))focusHandle(id,{preventScroll:false});});
+let drag=null, over=null, blockedClick=null;
+const handle=target=>target?.closest?.('button[data-drag-handle]');
+function hit(x,y){const atPoint=doc.elementFromPoint(x,y);const target=atPoint?.closest?.('[data-drop-date],[data-event-date]');if(!target||!root.contains(target))return null;const date=target.dataset.dropDate||target.dataset.eventDate;return valid(date)?{target,date}:null;}
+function showOver(h){if(over===h?.target)return;over?.classList.remove('els-drag-target');over=h?.target||null;over?.classList.add('els-drag-target');}
+function clean(){if(!drag)return;const old=drag;drag=null;showOver(null);old.card?.classList.remove('els-drag-source');old.button.classList.remove('els-is-dragging');try{if(old.button.hasPointerCapture?.(old.pointer))old.button.releasePointerCapture(old.pointer);}catch{}}
+root.addEventListener('pointerdown',ev=>{const button=handle(ev.target);if(ev.button!==0||ev.isPrimary===false||drag||!button||!root.contains(button))return;const id=button.dataset.dragHandle,item=events().get(id);if(!item)return;drag={id,pointer:ev.pointerId,x:ev.clientX,y:ev.clientY,date:itemDate(item),button,card:button.closest('[data-event-id]'),started:false};});
+doc.addEventListener('pointermove',ev=>{if(!drag||drag.pointer!==ev.pointerId)return;if(!drag.started){if(Math.hypot(ev.clientX-drag.x,ev.clientY-drag.y)<6)return;drag.started=true;try{drag.button.setPointerCapture?.(ev.pointerId);}catch{}drag.card?.classList.add('els-drag-source');drag.button.classList.add('els-is-dragging');}const h=hit(ev.clientX,ev.clientY);showOver(h?.date===drag.date?null:h);if(ev.cancelable)ev.preventDefault();},{passive:false});
+doc.addEventListener('pointerup',ev=>{if(!drag||drag.pointer!==ev.pointerId)return;const {id,started}=drag,h=started?hit(ev.clientX,ev.clientY):null;if(started)blockedClick={id,until:Date.now()+500};clean();if(h)move(id,h.date,'pointer');});
+doc.addEventListener('pointercancel',ev=>{if(drag?.pointer===ev.pointerId)clean();});
+doc.addEventListener('lostpointercapture',ev=>{if(drag?.pointer===ev.pointerId)clean();});
+doc.defaultView?.addEventListener?.('blur',clean);
+doc.addEventListener('keydown',ev=>{if(drag&&ev.key==='Escape'){const {id,started}=drag;if(started)blockedClick={id,until:Date.now()+700};clean();}});
+root.addEventListener('click',ev=>{const button=handle(ev.target);if(!button||!root.contains(button))return;ev.preventDefault();const id=button.dataset.dragHandle;if(ev.detail!==0&&blockedClick?.id===id&&Date.now()<blockedClick.until){blockedClick=null;return;}open(id,button);});
+return {arrange,dateFor:itemDate,move,reset,resetAll,isMoved:id=>saved.has(String(id))};
+}
+</script>
 <script>
 'use strict';
 const byId=id=>document.getElementById(id);
@@ -260,9 +371,33 @@ function readStore() {
 }
 const initial=readStore(),done=new Set(initial.done),plans=initial.plans;
 const englishKey='ege-schedule-show-english-v1';
+const selectionKey='ege-schedule-subject-groups-v1';
+const historySociety=['hist','soc'];
+function readSubjectGroups() {
+ try {
+  const values=JSON.parse(localStorage.getItem(selectionKey)||'{}');
+  const clean=(items,personal)=>Array.isArray(items)?[...new Set(items.filter(id=>typeof id==='string'&&own(subjects,id)&&(personal||id!=='personal')))]:[];
+  return {schedule:clean(values?.schedule,false),plans:clean(values?.plans,true)};
+ } catch {return {schedule:[],plans:[]};}
+}
+const subjectGroups=readSubjectGroups();
+function selectedSubjects() {
+ const personal=state.section==='plans';
+ return subjectGroups[state.section].filter(id=>personal||state.english||id!=='eng');
+}
+function storeSubjectGroup(values) {
+ subjectGroups[state.section]=[...new Set(values)];
+ try {localStorage.setItem(selectionKey,JSON.stringify(subjectGroups));}catch{}
+}
+function chooseSubject(id) {
+ const selected=selectedSubjects();
+ if(id==='') return storeSubjectGroup([]);
+ if(!own(subjects,id)||state.section==='schedule'&&(id==='personal'||id==='eng'&&!state.english))return;
+ storeSubjectGroup(selected.includes(id)?selected.filter(x=>x!==id):[...selected,id]);
+}
 function readEnglish(){try{return localStorage.getItem(englishKey)==='true';}catch{return false;}}
 const desktopMedia = window.matchMedia?.('(min-width:900px)');
-const state={date:current(),subject:'',section:'schedule',english:readEnglish(),query:'',editing:null,dialogOrigin:null,
+const state={date:current(),section:'schedule',english:readEnglish(),query:'',editing:null,dialogOrigin:null,
  layout:desktopMedia?.matches?'grid':'list',layoutChosen:false};
 const gridVisible=()=>state.layout==='grid'&&(!desktopMedia||desktopMedia.matches);
 function warning(text) { const el=byId('storageWarning');el.textContent=text;el.hidden=!text; }
@@ -273,11 +408,11 @@ function persist() {
  try {localStorage.setItem(storageKey,JSON.stringify({done:[...done],plans}));}
  catch {warning('Не удалось сохранить данные на этом устройстве. Планы и отметки останутся до закрытия страницы.');}
 }
-function allItems(){return [...lessons,...plans].sort(ordering);}
+function allItems(){return placement.arrange([...lessons,...plans]);}
 function scope(useSearch=true) {
- const q=normalized(state.query);
+ const q=normalized(state.query),selected=selectedSubjects();
  return allItems().filter(e=>Boolean(e.manual)===(state.section==='plans')&&
-  (e.manual||state.english||e.subject!=='eng')&&(!state.subject||e.subject===state.subject)&&(!useSearch||!q||
+  (e.manual||state.english||e.subject!=='eng')&&(!selected.length||selected.includes(e.subject))&&(!useSearch||!q||
   normalized([e.title,e.note,subjects[e.subject],e.date].join(' ')).includes(q)));
 }
 function selectedDate(){return fromKey(state.date)||fromKey(current());}
@@ -289,7 +424,7 @@ function setDate(date) {
 }
 function monthOptions() {
  const selected=key(monthStart(selectedDate())), today=fromKey(current());
- const relevant=state.section==='plans'?plans:lessons;
+ const relevant=state.section==='plans'?plans:placement.arrange(lessons);
  const options=new Set(relevant.map(e=>e.date.slice(0,7)+'-01'));
  for(const date of [today,selectedDate()]) for(const delta of [-1,0,1]) {
   const d=key(monthStart(date,delta));
@@ -309,8 +444,16 @@ function renderFilters(){
  byId('showEnglish').checked=state.english;
  byId('topAdd').hidden=!personal;
  byId('agendaAdd').hidden=!personal;
+ byId('dragHint').hidden=personal;
  byId('query').placeholder=personal?'Поиск планов в месяце':'Поиск занятий в месяце';
- byId('subjectFilters').innerHTML=[['','Все'],...Object.entries(subjects).filter(([id])=>personal||id!=='personal'&&(state.english||id!=='eng'))].map(([id,name])=>filterButton(id,name,state.subject===id,'subject')).join('');
+ const selected=selectedSubjects();
+ const groupOn=selected.length===2&&historySociety.every(id=>selected.includes(id));
+ byId('subjectFilters').innerHTML=[
+  filterButton('','Все',!selected.length,'subject'),
+  ...Object.entries(subjects).filter(([id])=>personal||id!=='personal'&&(state.english||id!=='eng')).map(([id,name])=>
+   `<button type="button" class="chip subject-chip sub-${id}" data-subject="${id}" aria-pressed="${selected.includes(id)}"><i class="dot" aria-hidden="true"></i>${esc(name)}</button>`),
+  ...(!personal?[`<button type="button" class="chip group-chip" data-group="history-society" aria-pressed="${groupOn}">История + общество</button>`]:[])
+ ].join('');
 
 }
 function monthLabel(date){return fmt(date,{month:'long',year:'numeric'});}
@@ -324,7 +467,7 @@ function mini(items) {
  const cells=Array.from({length:days},(_,i)=>{
   const d=plus(base,i),id=key(d),events=byDay.get(id)||[], colors=[...new Set(events.map(e=>e.subject))];
   const label=dayLabel(d)+(events.length?', занятий и планов: '+events.length:'');
-  return `<button type="button" class="day" data-day="${id}" ${d.getUTCMonth()!==active.getUTCMonth()?'data-other':''}
+  return `<button type="button" class="day" data-day="${id}" data-drop-date="${id}" ${d.getUTCMonth()!==active.getUTCMonth()?'data-other':''}
       aria-label="${esc(label)}" aria-pressed="${id===state.date}" ${id===current()?'aria-current="date"':''}>
       <span class="day-number">${d.getUTCDate()}</span><span class="day-dots" aria-hidden="true">${colors.slice(0,3).map(x=>`<i class="dot sub-${x}"></i>`).join('')}${colors.length>3?'<span class="dot-more">+</span>':''}</span></button>`;
  }).join('');
@@ -341,28 +484,34 @@ function progress(items) {
 }
 function eventHtml(e) {
  const complete=done.has(e.id),id=esc(e.id);
- return `<li class="event sub-${e.subject} ${complete?'done':''}">
-  <span class="event-time">${e.time?esc(e.time):'—'}</span>
+ return `<li class="event sub-${e.subject} ${complete?'done':''}" data-event-id="${id}" data-event-date="${e.date}">
+  <span class="event-time">${e.time?esc(e.time):'<span class="no-time">без времени</span>'}</span>
   <div class="event-body"><div class="event-meta"><span class="event-tag">${esc(subjects[e.subject])}</span>
   ${e.manual?'<span class="course-tag">Свой план</span>':''}</div><strong>${esc(e.title)}</strong>
+  ${e.originalDate&&fromKey(e.originalDate)?`<p class="event-origin">По расписанию: ${esc(fmt(fromKey(e.originalDate),{day:'numeric',month:'long'}))}</p>`:''}
   ${e.note?`<p class="event-note">${esc(e.note)}</p>`:''}</div>
-  <div class="event-actions">${e.manual?`<button type="button" class="button" data-edit="${id}" aria-label="Изменить: ${esc(e.title)}">✎ <span class="edit-label">Изменить</span></button>`:''}
+  <div class="event-actions">${!e.manual?`<button type="button" class="drag-handle" data-drag-handle="${id}" title="Перенести: ${esc(e.title)}" aria-label="Перенести: ${esc(e.title)}"><span aria-hidden="true">⠿</span></button>`:''}${e.manual?`<button type="button" class="button" data-edit="${id}" aria-label="Изменить: ${esc(e.title)}">✎ <span class="edit-label">Изменить</span></button>`:''}
   <button type="button" class="button check" data-check="${id}" aria-pressed="${complete}" aria-label="${complete?'Снять отметку':'Отметить выполненным'}: ${esc(e.title)}">${complete?'✓':'○'}</button>
   </div></li>`;
 }
 function monthGrid(rows) {
- const d=selectedDate(), start=monthStart(d), date0=monday(start);
+ const d=selectedDate(), start=monthStart(d), date0=monday(start), today=current();
  const total=Math.ceil((weekday(start)+plus(monthStart(d,1),-1).getUTCDate())/7)*7;
  const byDay=new Map();
  for(const event of rows){if(!byDay.has(event.date))byDay.set(event.date,[]);byDay.get(event.date).push(event);}
- const days=Array.from({length:total},(_,i)=>{
-  const day=plus(date0,i), iso=key(day), inMonth=d.getUTCMonth()===day.getUTCMonth(), events=byDay.get(iso)||[];
-  if(!inMonth)return '<div class="month-day other" aria-hidden="true"></div>';
-  return `<section class="month-day ${iso===current()?'now':''}" id="scheduleDate_${iso}" aria-label="${esc(dayLabel(day))}">
-   <div class="month-day-head"><time datetime="${iso}">${day.getUTCDate()}</time>${iso===current()?'<span>Сегодня</span>':''}</div>
-   ${events.length?`<ul class="timeline">${events.map(eventHtml).join('')}</ul>`:''}</section>`;
+ const weeks=Array.from({length:total/7},(_,w)=>{
+  const weekStart=plus(date0,w*7);
+  const days=Array.from({length:7},(_,i)=>{
+   const day=plus(weekStart,i), iso=key(day), inMonth=d.getUTCMonth()===day.getUTCMonth(), events=byDay.get(iso)||[];
+   if(!inMonth)return '<div class="month-day other" aria-hidden="true"></div>';
+   const todayLabel=iso===today?'<span class="grid-today">Сегодня</span>':'';
+   return `<section class="month-day ${iso===today?'now':''}" id="scheduleDate_${iso}" data-drop-date="${iso}" aria-label="${esc(dayLabel(day))}">
+    <div class="month-day-head"><time datetime="${iso}"><strong>${day.getUTCDate()}</strong><span>${weekdays[i]}</span></time>${todayLabel}</div>
+    ${events.length?`<ul class="timeline">${events.map(eventHtml).join('')}</ul>`:''}</section>`;
+  }).join('');
+  return `<section class="month-week"><h3>Неделя <span>${esc(weekLabel(weekStart))}</span></h3><div class="week-days">${days}</div></section>`;
  }).join('');
- return `<div class="month-grid" aria-label="Сетка на месяц">${weekdays.map(x=>`<div class="month-weekday">${x}</div>`).join('')}${days}</div>`;
+ return '<div class="month-grid" aria-label="Сетка на месяц">'+weeks+'</div>';
 }
 function agenda(items) {
  const d=selectedDate(), search=Boolean(normalized(state.query)), personal=state.section==='plans';
@@ -385,7 +534,7 @@ function agenda(items) {
    const dateValue=fromKey(date), week=key(monday(dateValue));
    const header=!search&&week!==lastWeek?`<h3 class="week-heading">Неделя · ${esc(weekLabel(dateValue))}</h3>`:'';
    lastWeek=week;
-   return header+`<section class="day-section" id="scheduleDate_${date}"><h4>${esc(dayLabel(dateValue))}${date===current()?'<span class="today-marker">Сегодня</span>':''}</h4>
+   return header+`<section class="day-section" id="scheduleDate_${date}" data-drop-date="${date}"><h4>${esc(dayLabel(dateValue))}${date===current()?'<span class="today-marker">Сегодня</span>':''}</h4>
       <ul class="timeline">${events.map(eventHtml).join('')}</ul></section>`;
   }).join('');
  }
@@ -405,6 +554,7 @@ function render() {
  byId('layoutSwitch').querySelectorAll('button[data-layout]').forEach(btn=>btn.setAttribute('aria-pressed',String((grid?'grid':'list')===btn.dataset.layout)));
 
  monthOptions();
+ byId('heroDate').textContent=fmt(fromKey(current()),{day:'numeric',month:'long'});
  byId('jumpDate').value=state.date;
  const filtered=scope();
  mini(filtered);agenda(filtered);progress(scope(false));
@@ -420,7 +570,7 @@ function editor(p=null) {
  byId('planTitle').value=p?.title||'';
  byId('planDate').value=p?.date||state.date;
  byId('planTime').value=p?.time||'';
- byId('planSubject').value=p?.subject||state.subject||'personal';
+ byId('planSubject').value=p?.subject||selectedSubjects()[0]||'personal';
  byId('planNote').value=p?.note||'';
  byId('planDialog').showModal();byId('planTitle').focus();
 }
@@ -429,7 +579,6 @@ byId('query').addEventListener('input',e=>{state.query=e.target.value;render();}
 byId('jumpDate').addEventListener('change',e=>{if(!fromKey(e.target.value))return;setDate(e.target.value);state.query='';byId('query').value='';render();scrollToDate(state.date);});
 byId('showEnglish').addEventListener('change',e=>{
  state.english=e.target.checked;
- if(!state.english&&state.subject==='eng')state.subject='';
  try{localStorage.setItem(englishKey,String(state.english));}catch{}
  render();
 });
@@ -456,7 +605,7 @@ byId('planForm').addEventListener('submit',e=>{
  const plan={id,title,date,time:validTime(time)?time:'',subject,note:byId('planNote').value.trim(),manual:true};
  const i=plans.findIndex(p=>p.id===id);if(i<0)plans.push(plan);else plans[i]=plan;
  persist();state.section='plans';setDate(date);state.query='';byId('query').value='';
- if(state.subject&&state.subject!==subject)state.subject='';
+ if(selectedSubjects().length&&!selectedSubjects().includes(subject))storeSubjectGroup([]);
  byId('planDialog').close();render();scrollToDate(date);focusMatching('[data-edit]',id);
 });
 document.addEventListener('click',e=>{
@@ -464,12 +613,16 @@ document.addEventListener('click',e=>{
  if(!button)return;
  const x=button.dataset;
  if(x.section!==undefined) {
-  state.section=x.section;state.subject='';state.query='';byId('query').value='';
+  state.section=x.section;state.query='';byId('query').value='';
   render();focusMatching('[data-section]',x.section);
  } else if(x.layout!==undefined) {
   state.layout=x.layout;state.layoutChosen=true;render();focusMatching('[data-layout]',x.layout);
  } else if(x.subject!==undefined) {
-  state.subject=x.subject;render();focusMatching('[data-subject]',x.subject);
+  chooseSubject(x.subject);render();focusMatching('[data-subject]',x.subject);
+ } else if(x.group==='history-society'&&state.section==='schedule') {
+  const selected=selectedSubjects();
+  const already=selected.length===2&&historySociety.every(id=>selected.includes(id));
+  storeSubjectGroup(already?[]:historySociety);render();focusMatching('[data-group]',x.group);
  } else if(x.day!==undefined) {
   setDate(x.day);
   state.query='';byId('query').value='';render();focusMatching('[data-day]',x.day);scrollToDate(state.date);
@@ -484,6 +637,11 @@ document.addEventListener('click',e=>{
   const p=plans.find(p=>p.id===x.edit);if(p)editor(p);
  }
 });
+const placement=typeof initELScheduleDrag==='function'?initELScheduleDrag({
+ root:document,getLessons:()=>lessons,
+ onChange:({date,source})=>{if(date&&source==='dialog')setDate(date);render();},
+ onStorageError:()=>warning('Не удалось сохранить переносы в этом браузере.')
+}):{arrange:items=>[...items].sort(ordering)};
 render();
 </script>
 </body>
