@@ -3,7 +3,36 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#f6f5fb">
+<meta id="themeColor" name="theme-color" content="#221a3e">
+<script id="themeController">
+(() => {
+  const root = document.documentElement;
+  const preference = typeof window.matchMedia === 'function' ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+  const storageKey = 'ege-schedule-theme-v1';
+  let selected = null, toggle = null;
+  try {
+    const value = window.localStorage.getItem(storageKey);
+    if (value === 'dark' || value === 'light') selected = value;
+  } catch {}
+  function apply() {
+    const theme = selected || (preference && preference.matches ? 'dark' : 'light');
+    root.dataset.theme = theme;
+    document.getElementById('themeColor').content = theme === 'dark' ? '#181326' : '#221a3e';
+    if (toggle) toggle.setAttribute('aria-pressed', String(theme === 'dark'));
+  }
+  apply();
+  preference?.addEventListener?.('change', apply);
+  document.addEventListener('DOMContentLoaded', () => {
+    toggle = document.getElementById('themeToggle');
+    apply();
+    toggle.addEventListener('click', () => {
+      selected = root.dataset.theme === 'dark' ? 'light' : 'dark';
+      try { window.localStorage.setItem(storageKey, selected); } catch {}
+      apply();
+    });
+  });
+})();
+</script>
 <meta name="description" content="Учебный календарь ЕГЭ с расписанием занятий, личными планами и отметками прогресса.">
 <title>Расписание · ЕГЭ</title>
 <style>
@@ -18,12 +47,49 @@ main{padding-top:27px!important;padding-bottom:50px!important}.hero{display:flex
 dialog{background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:19px;box-shadow:0 18px 55px #25163455;width:min(516px,calc(100% - 24px));max-height:calc(100dvh - 26px);padding:16px}dialog::backdrop{background:#251a45a0}.editor-top{display:flex;justify-content:space-between;align-items:center;gap:5px;margin-bottom:10px}.plan-form{display:grid;gap:9px}.plan-form label{display:grid;gap:3px;color:var(--soft);font-size:13px}.plan-form label input,.plan-form label select,.plan-form label textarea{width:100%;min-height:42px;padding:6px 8px;border:1px solid var(--line);border-radius:9px;background:#fbfaff;color:var(--ink)}.plan-form textarea{resize:vertical;min-height:73px!important}.form-cols{display:grid;grid-template-columns:1fr 1fr;gap:7px}.form-actions{display:flex;justify-content:space-between;gap:7px;flex-wrap:wrap}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}[hidden]{display:none!important}.warning{padding:9px 12px;border:1px solid #e8c994;border-radius:10px;background:#fff1d9;font-size:13px;margin-bottom:10px;white-space:normal}.date-display{text-transform:capitalize}
 @media(max-width:760px){.dashboard{grid-template-columns:1fr}.hero{margin-bottom:12px}.progress{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;align-items:center}.progress .progress-row{margin:0}.progress .micro{grid-column:1/-1}.mini{padding:10px}.small-date{display:flex;align-items:center;gap:7px}.small-date input{max-width:165px}.calgrid{gap:4px}.day{min-height:41px}.panel-head{margin-bottom:9px}}
 @media(max-width:460px){.hero{align-items:flex-start;display:grid;gap:7px}.top-inner{min-height:51px}.brand-note{display:none}.wrap{padding-inline:10px}main{padding-top:16px!important}.control{padding:8px;gap:6px}.control-row{gap:4px}.control-row .group-label{width:100%}.chip{padding:5px 7px;font-size:12px;min-height:36px}.search{flex-basis:100%}.event{grid-template-columns:35px minmax(0,1fr) auto;gap:5px;padding:7px 5px}.event-actions .edit-label{display:none}.event-body strong{font-size:14px}.event-time{font-size:12px}.small-date input{font-size:13px}}
+
+.top-actions{display:flex;align-items:center;gap:7px;flex-shrink:0}
+.theme-toggle{display:inline-grid;place-items:center;min-width:42px}
+.theme-toggle svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.topbar .theme-toggle[aria-pressed=true]{color:#e6d9ff;background:#49376f;border-color:#8570b2}
+@media(max-width:460px){.top-actions{gap:5px}.top-actions .button{min-height:38px}.top-actions #topAdd{padding-inline:8px;font-size:13px}}
+@media(max-width:335px){.top-inner .brand{gap:5px;font-size:13px}.top-inner .brand-mark{width:25px;height:25px}.top-actions .theme-toggle{min-width:36px}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#181326;--paper:#241d35;--ink:#f2ecff;--soft:#c3b9d5;--line:#483d5d;--indigo:#d2bcff;--tint:#3d2c61;--nav:#211831;--shadow:0 12px 35px #0e091c33;--raised:#2c2440;--hover:#34294b;--active-line:#8d71c1;--track:#443655}
+[data-theme=dark] :focus-visible{outline-color:#ccb4ff}
+[data-theme=dark] .button:hover{background:var(--hover);border-color:var(--active-line)}
+[data-theme=dark] .topbar .button:hover{background:#46346d}
+[data-theme=dark] .button.primary{color:#21133a;background:#c8abff;border-color:#c8abff}
+[data-theme=dark] .button.primary:hover{background:#ddcaff;border-color:#ddcaff}
+[data-theme=dark] .button.danger{color:#ffadc9}
+[data-theme=dark] :is(.chip,.switch button,.day,.small-date input,.search input,.plan-form input,.plan-form select,.plan-form textarea){background:var(--raised)}
+[data-theme=dark] :is(.chip,.switch button,.day):hover{background:var(--hover);border-color:var(--active-line)}
+[data-theme=dark] .day[data-other]{background:#20192f;color:#b1a6c5}
+[data-theme=dark] :is(.chip,.switch button,.day,.event-actions .check)[aria-pressed=true]{background:var(--tint);border-color:var(--active-line);color:#ede2ff}
+[data-theme=dark] .event{background:#292139}
+[data-theme=dark] .event.done{background:#211b30}
+[data-theme=dark] .empty{background:#211a32;border-color:#655677}
+[data-theme=dark] .warning{background:#3a2a19;border-color:#916b3c;color:#ffe1ad}
+[data-theme=dark] dialog::backdrop{background:#0b0714b8}
+[data-theme=dark] .progress progress{background:var(--track)}
+[data-theme=dark] .progress progress::-webkit-progress-bar{background:var(--track)}
+[data-theme=dark] .progress progress::-webkit-progress-value{background:#b89aef}
+[data-theme=dark] .progress progress::-moz-progress-bar{background:#b89aef}
+[data-theme=dark] .sub-rus{--subject-bg:#4a263d;--subject-ink:#ffb1d5}
+[data-theme=dark] .sub-soc{--subject-bg:#493421;--subject-ink:#ffd18d}
+[data-theme=dark] .sub-hist{--subject-bg:#382e60;--subject-ink:#d5c9ff}
+[data-theme=dark] .sub-eng{--subject-bg:#223951;--subject-ink:#addbff}
+[data-theme=dark] .sub-personal{--subject-bg:#40304e;--subject-ink:#dec2f9}
 </style>
 </head>
 <body>
 <header class="topbar"><div class="wrap top-inner">
  <div class="brand"><span class="brand-mark" aria-hidden="true">▦</span> Расписание ЕГЭ <span class="brand-note">Личный учебный календарь</span></div>
- <button class="button" type="button" id="topAdd">＋ Свой план</button>
+ <div class="top-actions">
+  <button class="button icon theme-toggle" type="button" id="themeToggle" aria-label="Тёмная тема" aria-pressed="false" title="Тёмная тема">
+   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.9 13.4A9.2 9.2 0 0 1 10.6 3.1a9.1 9.1 0 1 0 10.3 10.3Z"/></svg>
+  </button>
+  <button class="button" type="button" id="topAdd">＋ Свой план</button>
+ </div>
 </div></header>
 <main class="wrap">
  <header class="hero">
