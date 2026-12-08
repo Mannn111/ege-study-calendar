@@ -296,6 +296,14 @@ main.wrap{padding-top:17px!important}
  .event-body strong{font-size:15px}.agenda{padding:10px}
 }
 @media(max-width:350px){.brand-mark{display:none}.brand{font-size:15px}.top-nav .chip{padding-inline:6px}.topbar .theme-toggle{min-width:34px;width:34px;height:34px;min-height:34px}}
+
+.week-toolbar{display:flex;justify-content:space-between;align-items:center;gap:6px;border-bottom:1px solid var(--line);margin:0 0 8px;min-height:37px;scroll-margin-block-start:12px}
+.week-toolbar h3,.month-week .week-toolbar h3{margin:0;padding:0;border:0;font-size:12px;color:var(--soft);text-transform:uppercase;letter-spacing:.07em}
+.week-toolbar h3 span{color:var(--ink);font-size:13px;text-transform:none;font-weight:750;letter-spacing:0;margin-inline-start:5px}
+.week-toolbar .copy-week{display:inline-flex;align-items:center;gap:5px;min-height:30px;font-size:12px;border-radius:8px;padding:4px 7px}
+.copy-week svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.55}
+.copy-notice{position:fixed;z-index:8;inset:auto 16px 16px auto;padding:10px 12px;border-radius:9px;color:var(--dark-button-text);background:var(--dark-button);box-shadow:var(--shadow)}
+@media(max-width:420px){.week-toolbar .copy-week{min-height:36px}.calendar-controls #thisWeekButton{min-height:39px}}
 </style>
 </head>
 <body>
@@ -338,11 +346,11 @@ main.wrap{padding-top:17px!important}
     <button class="button icon" type="button" data-nav="-1" aria-label="Предыдущий месяц">‹</button>
     <label class="month-picker"><span class="sr">Выбрать месяц</span><select id="monthSelect"></select></label>
     <button class="button icon" type="button" data-nav="1" aria-label="Следующий месяц">›</button>
-    <button type="button" class="button" id="todayButton">Сегодня</button>
+    <button type="button" class="button" id="todayButton">Сегодня</button><button type="button" class="button" id="thisWeekButton">На этой неделе</button>
     <label class="small-date"><span>К дате</span><input id="jumpDate" type="date" min="0001-01-01" max="9999-12-31"></label>
    </div>
    <div id="agendaBody"></div>
-   <p class="sr" id="agendaStatus" role="status" aria-live="polite"></p>
+   <p class="sr" id="agendaStatus" role="status" aria-live="polite"></p><p id="copyNotice" class="copy-notice" role="status" hidden></p>
   </section>
   <details class="panel mini" aria-label="Выбор дня" id="calendarPanel">
    <summary>Календарь и прогресс</summary>
@@ -363,6 +371,10 @@ main.wrap{padding-top:17px!important}
   <label>Заметка (необязательно)<textarea id="planNote" maxlength="900" placeholder="Один конкретный результат, который хочешь получить"></textarea></label>
   <div class="form-actions"><button type="button" id="planDelete" class="button danger" hidden>Удалить план</button><button type="submit" class="button primary">Сохранить</button></div>
  </form>
+</dialog>
+<dialog id="copyDialog" aria-labelledby="copyDialogTitle">
+ <div class="editor-top"><h2 id="copyDialogTitle">Расписание недели</h2><button class="button icon" type="button" id="copyClose" aria-label="Закрыть">×</button></div>
+ <div class="plan-form"><label>Скопируй выделенный текст<textarea id="copyText" rows="10" readonly></textarea></label></div>
 </dialog>
 <script src="schedule-data.js"></script>
 <script id="calendarPlacementEngine">
@@ -605,6 +617,34 @@ function eventHtml(e) {
   <button type="button" class="button check" data-check="${id}" aria-pressed="${complete}" aria-label="${complete?'Снять отметку':'Отметить выполненным'}: ${esc(e.title)}">${complete?'✓':'○'}</button>
   </div></li>`;
 }
+function weekHeading(start,rows) {
+ const iso=key(start), last=key(plus(start,6)), range=weekLabel(start);
+ const any=rows.some(e=>e.date>=iso&&e.date<=last)||scope().some(e=>e.date>=iso&&e.date<=last);
+ return `<div class="week-toolbar" id="week_${iso}" tabindex="-1"><h3>Неделя <span>${esc(range)}</span></h3>
+  <button type="button" class="button copy-week" data-copy-week="${iso}" aria-label="Скопировать расписание недели ${esc(range)}" ${any?'':'disabled'}><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="7" y="6" width="9" height="11" rx="2"/><path d="M12 6V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h2"/></svg> <span>Копировать</span></button></div>`;
+}
+function weekText(iso){
+ const date=fromKey(iso);if(!date)return '';
+ const last=key(plus(date,6));
+ const rows=scope().filter(e=>e.date>=iso&&e.date<=last);
+ if(!rows.length)return '';
+ const lines=[(state.section==='plans'?'Мои планы':'Расписание')+' · '+weekLabel(date)+(state.section==='plans'?'':' · МСК')];
+ let day='';
+ for(const e of rows){if(e.date!==day){day=e.date;lines.push('',dayLabel(fromKey(day)));}lines.push([e.time,subjects[e.subject],e.title].filter(Boolean).join(' · '));}
+ return lines.join('\n');
+}
+let copyTimeout;
+async function copyWeek(iso){
+ const output=weekText(iso);if(!output)return;
+ try{
+  if(!window.navigator?.clipboard?.writeText)throw Error('clipboard');
+  await window.navigator.clipboard.writeText(output);
+  const el=byId('copyNotice');el.textContent='Расписание недели скопировано';el.hidden=false;
+  clearTimeout(copyTimeout);copyTimeout=setTimeout(()=>{el.hidden=true;},2200);
+ }catch{
+  const fallback=byId('copyText');fallback.value=output;byId('copyDialog').showModal();fallback.focus();fallback.select();
+ }
+}
 function monthGrid(rows) {
  const d=selectedDate(), start=monthStart(d), date0=monday(start), today=current();
  const total=Math.ceil((weekday(start)+plus(monthStart(d,1),-1).getUTCDate())/7)*7;
@@ -620,7 +660,7 @@ function monthGrid(rows) {
     <div class="month-day-head"><time datetime="${iso}"><strong>${day.getUTCDate()}</strong><span>${weekdays[i]}</span></time>${todayLabel}</div>
     ${events.length?`<ul class="timeline">${events.map(eventHtml).join('')}</ul>`:''}</section>`;
   }).join('');
-  return `<section class="month-week"><h3>Неделя <span>${esc(weekLabel(weekStart))}</span></h3><div class="week-track" tabindex="0" role="region" aria-label="Дни недели: ${esc(weekLabel(weekStart))}"><div class="week-days">${days}</div></div></section>`;
+  return `<section class="month-week">${weekHeading(weekStart,rows)}<div class="week-track" tabindex="0" role="region" aria-label="Дни недели: ${esc(weekLabel(weekStart))}"><div class="week-days">${days}</div></div></section>`;
  }).join('');
  return '<div class="month-grid" aria-label="Сетка на месяц">'+weeks+'</div>';
 }
@@ -643,7 +683,7 @@ function agenda(items) {
   let lastWeek='';
   byId('agendaBody').innerHTML=[...groups].map(([date,events])=>{
    const dateValue=fromKey(date), week=key(monday(dateValue));
-   const header=!search&&week!==lastWeek?`<h3 class="week-heading">Неделя · ${esc(weekLabel(dateValue))}</h3>`:'';
+   const header=!search&&week!==lastWeek?`${weekHeading(monday(dateValue),rows)}`:'';
    lastWeek=week;
    return header+`<section class="day-section" id="scheduleDate_${date}" data-drop-date="${date}"><h4>${esc(dayLabel(dateValue))}${date===current()?'<span class="today-marker">Сегодня</span>':''}</h4>
       <ul class="timeline">${events.map(eventHtml).join('')}</ul></section>`;
@@ -695,6 +735,12 @@ byId('showEnglish').addEventListener('change',e=>{
  render();
 });
 for(const id of ['topAdd','agendaAdd'])byId(id).onclick=()=>editor();
+byId('copyClose').onclick=()=>byId('copyDialog').close();
+byId('thisWeekButton').onclick=()=>{
+ const today=current();state.query='';byId('query').value='';setDate(today);render();
+ const week=byId('week_'+key(monday(fromKey(today))));
+ if(week){week.scrollIntoView?.({block:'start'});week.focus?.({preventScroll:true});}else scrollToDate(today);
+};
 byId('nextJump').onclick=()=>{if(!forToday().length)return;const today=current();state.query='';byId('query').value='';setDate(today);render();scrollToDate(today);};
 byId('todayButton').onclick=()=>{state.query='';byId('query').value='';setDate(current());render();scrollToDate(state.date);};
 byId('monthSelect').addEventListener('change',e=>{if(setDate(e.target.value))render();});
@@ -725,7 +771,8 @@ document.addEventListener('click',e=>{
  const button=e.target.closest('button');
  if(!button)return;
  const x=button.dataset;
- if(x.section!==undefined) {
+ if(x.copyWeek!==undefined) {void copyWeek(x.copyWeek);
+ } else if(x.section!==undefined) {
   state.section=x.section;state.query='';byId('query').value='';
   render();focusMatching('[data-section]',x.section);
  } else if(x.layout!==undefined) {
